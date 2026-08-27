@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Consultation – InterioLux Interior Design</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/Book Consultation.css">
+</head>
+
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-crown"></i> Interio<span>Lux</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="Living Room.html">Living Room</a></li>
+                <li><a href="Dining.html">Dining &amp; Foyer</a></li>
+                <li><a href="Kitchen.html">Kitchen</a></li>
+                <li><a href="Bedroom.html">Bedroom</a></li>
+                <li><a href="Kids Bedroom.html">Kids Bedroom</a></li>
+                <li><a href="About Us.html">About Us</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+                <li><a href="Book Consultation.html" class="active cta-link">Book Consultation</a></li>
+            </ul>
+
+            <div class="hamburger" id="hamburger" aria-label="Toggle navigation menu" role="button" tabindex="0">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="booking-hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge fade-up">
+                    <i class="fas fa-calendar-check"></i> Book a Consultation
+                </div>
+                <h1 class="fade-up delay-1">
+                    Let's Design Your <span>Dream Space</span>
+                </h1>
+                <p class="fade-up delay-2">
+                    Schedule a one-on-one consultation with our expert designers. We'll bring your vision to life.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BOOKING SECTION ===== -->
+    <section class="booking-section" id="booking">
+        <div class="container">
+            <div class="booking-grid">
+
+                <!-- FORM -->
+                <div class="form-wrapper fade-up">
+                    <h2>Schedule Your <span>Consultation</span></h2>
+                    <p class="form-subtitle">Fill in your details and we'll get back to you within 24 hours to confirm your appointment.</p>
+
+                    <!-- Success Message -->
+                    <div class="success-message" id="successMessage">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Your Consultation Has Been Booked Successfully</h3>
+                        <p>We'll reach out to you shortly to confirm the details. Get ready to transform your space!</p>
+                        <button class="btn btn-primary btn-reset" id="bookAnotherBtn">
+                            <i class="fas fa-plus"></i> Book Another Consultation
+                        </button>
+                    </div>
+
+                    <!-- Form -->
+                    <form id="bookingForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name <span class="required">*</span></label>
+                                <input type="text" id="name" name="name" placeholder="John Doe" required />
+                                <div class="error-message" id="nameError">Please enter your full name.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="john@example.com" required />
+                                <div class="error-message" id="emailError">Please enter a valid email address.</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required />
+                            <div class="error-message" id="phoneError">Please enter a valid phone number.</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Design Category <span class="required">*</span></label>
+                            <select id="category" name="category" required>
+                                <option value="">Select a design category...</option>
+                                <option value="living-room">Living Room</option>
+                                <option value="dining-foyer">Dining &amp; Foyer</option>
+                                <option value="kitchen">Kitchen</option>
+                                <option value="bedroom">Bedroom</option>
+                                <option value="kids-bedroom">Kids Bedroom</option>
+                                <option value="full-home">Full Home</option>
+                            </select>
+                            <div class="error-message" id="categoryError">Please select a design category.</div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Preferred Date <span class="required">*</span></label>
+                                <input type="date" id="date" name="date" required />
+                                <div class="error-message" id="dateError">Please select a valid date (today or future).</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="time">Preferred Time <span class="required">*</span></label>
+                                <input type="time" id="time" name="time" required />
+                                <div class="error-message" id="timeError">Please select a preferred time.</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your project, style preferences, or any specific requirements..."></textarea>
+                            <div class="error-message" id="messageError">Message must be at least 10 characters.</div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-calendar-check"></i> Book Consultation
+                            </button>
+                            <span style="font-size:0.8rem; color:var(--charcoal); opacity:0.6;">
+                                <i class="fas fa-lock"></i> Secure &amp; confidential
+                            </span>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- INFO SIDEBAR -->
+                <div class="info-wrapper fade-up delay-1">
+
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fas fa-gem"></i></div>
+                        <h4>What's Included?</h4>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Free 60-minute design consultation</li>
+                            <li><i class="fas fa-check-circle"></i> Expert advice from our lead designers</li>
+                            <li><i class="fas fa-check-circle"></i> Personalized style recommendations</li>
+                            <li><i class="fas fa-check-circle"></i> Detailed project roadmap &amp; quote</li>
+                            <li><i class="fas fa-check-circle"></i> Access to exclusive designer discounts</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fas fa-star"></i></div>
+                        <h4>What Our Clients Say</h4>
+                        <div class="testimonial">
+                            "The consultation was incredibly detailed. They understood exactly what we wanted and delivered beyond our expectations. Our home looks stunning!"
+                            <div class="author">— Emily &amp; James, Modern Living Room</div>
+                        </div>
+                        <div class="testimonial" style="border-top:1px solid #f0f0f0; padding-top:12px;">
+                            "We were unsure about the layout of our new kitchen. The team came prepared with amazing ideas and 3D mockups. Highly recommend!"
+                            <div class="author">— Sarah, Kitchen Renovation</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-crown"></i> Interio<span>Lux</span>
+                </a>
+                <p>Luxury interior design for the discerning. We craft spaces that inspire, comfort, and impress.</p>
+            </div>
+
+            <div>
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="living-room.html">Living Room</a></li>
+                    <li><a href="dining-foyer.html">Dining &amp; Foyer</a></li>
+                    <li><a href="kitchen.html">Kitchen</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="book-consultation.html">Book Consultation</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-pinterest"></i> Pinterest</a></li>
+                    <li><a href="#"><i class="fab fa-houzz"></i> Houzz</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 InterioLux. All rights reserved.</span>
+                <span>
+                    <a href="#">Privacy Policy</a> &middot;
+                    <a href="#">Terms of Service</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="assets/js/Book Consultation.js">
+      
+    </script>
+
+</body>
+</html>
